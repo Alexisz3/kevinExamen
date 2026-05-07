@@ -6,8 +6,8 @@
     <ScrollView>
         <VerticalStackLayout Padding="30,0" Spacing="25" VerticalOptions="Center">
 
-            <Image Source="dotnet_bot.png"
-                   HeightRequest="200"
+            <Image Source="logo_suda.jpg"
+                   HeightRequest="150"
                    HorizontalOptions="Center" />
 
             <Label Text="SISTEMA ACADÉMICO"
@@ -16,7 +16,7 @@
                    HorizontalOptions="Center"
                    FontAttributes="Bold"/>
 
-            <Grid RowDefinitions="Auto, Auto, Auto" ColumnDefinitions="*, 2*" RowSpacing="15">
+            <Grid RowDefinitions="Auto, Auto" ColumnDefinitions="*, 2*" RowSpacing="15">
                 <Label Grid.Row="0" Grid.Column="0" Text="Usuario:" VerticalOptions="Center" />
                 <Entry Grid.Row="0" Grid.Column="1" x:Name="txtUsuario" Placeholder="Ingrese usuario" />
 

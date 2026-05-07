@@ -4,11 +4,10 @@ namespace kevinExamen.Views;
 
 public partial class Login : ContentPage
 {
-    // Crear una matriz (3x2) con los usuarios y contraseñas
-    string[,] usuarios = new string[3, 2]
+    // Crear una matriz (2x2) con los usuarios y contraseñas
+    string[,] usuarios = new string[2, 2]
     {
-        { "USUARIO", "CONTRASEÑA" },
-        { "estudiante", "12345" },
+        { "estudiante", "moviles" },
         { "suda", "2025" }
     };
 
@@ -17,15 +16,15 @@ public partial class Login : ContentPage
         InitializeComponent();
     }
 
-    private async void OnLoginClicked(object sender, EventArgs e)
+    private async void OnLoginClicked(object? sender, EventArgs e)
     {
-        string user = txtUsuario.Text?.Trim();
-        string pass = txtPassword.Text?.Trim();
+        string user = txtUsuario.Text?.Trim() ?? "";
+        string pass = txtPassword.Text?.Trim() ?? "";
 
         bool loginExitoso = false;
 
         // Validar con la matriz
-        for (int i = 1; i < 3; i++)
+        for (int i = 0; i < 2; i++)
         {
             if (usuarios[i, 0] == user && usuarios[i, 1] == pass)
             {
@@ -40,7 +39,7 @@ public partial class Login : ContentPage
         }
         else
         {
-            await DisplayAlert("Error", "Dato incorrecto", "OK");
+            await DisplayAlertAsync("Error", "Dato incorrecto", "OK");
         }
     }
 }

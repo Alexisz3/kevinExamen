@@ -23,7 +23,7 @@ public partial class Resumen : ContentPage
         lblPagoTotal.Text = pagoTotal.ToString("C");
     }
 
-    private async void OnCerrarClicked(object sender, EventArgs e)
+    private async void OnCerrarClicked(object? sender, EventArgs e)
     {
         await Navigation.PopToRootAsync();
     }

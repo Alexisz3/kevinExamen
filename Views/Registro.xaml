@@ -61,9 +61,9 @@
                 <Label Grid.Row="0" Grid.Column="1" Text="Apellido" HorizontalOptions="Center" />
                 <Label Grid.Row="0" Grid.Column="2" Text="Edad" HorizontalOptions="Center" />
 
-                <Entry Grid.Row="1" Grid.Column="0" x:Name="txtNombre" Placeholder="Nombre" />
-                <Entry Grid.Row="1" Grid.Column="1" x:Name="txtApellido" Placeholder="Apellido" />
-                <Entry Grid.Row="1" Grid.Column="2" x:Name="txtEdad" Keyboard="Numeric" Placeholder="Edad" />
+                <Entry Grid.Row="1" Grid.Column="0" x:Name="txtNombre" Placeholder="Ingresar Nombre" />
+                <Entry Grid.Row="1" Grid.Column="1" x:Name="txtApellido" Placeholder="Ingresar Apellido" />
+                <Entry Grid.Row="1" Grid.Column="2" x:Name="txtEdad" Keyboard="Numeric" Placeholder="Ingresar Edad" />
             </Grid>
 
             <!-- Botón Ver Resumen -->

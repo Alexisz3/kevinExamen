@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "LreHhlVJHUQ=",
+  "dgSpecHash": "b8+VaE2UStk=",
   "success": true,
-  "projectFilePath": "C:\\Users\\kevin\\OneDrive\\Desktop\\PRUEBAMOM1\\kevinExamen\\kevinExamen.csproj",
+  "projectFilePath": "C:\\Users\\kevin\\source\\repos\\kevinExamen\\kevinExamen.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\kevin\\.nuget\\packages\\googlegson\\2.13.1.1\\googlegson.2.13.1.1.nupkg.sha512",
     "C:\\Users\\kevin\\.nuget\\packages\\microsoft.extensions.configuration\\10.0.0\\microsoft.extensions.configuration.10.0.0.nupkg.sha512",

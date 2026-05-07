@@ -16,7 +16,7 @@ public partial class Registro : ContentPage
         lblUsuarioConectado.Text = $"Usuario conectado: {usuario}";
     }
 
-    private void OnCalcularClicked(object sender, EventArgs e)
+    private async void OnCalcularClicked(object? sender, EventArgs e)
     {
         try
         {
@@ -24,7 +24,7 @@ public partial class Registro : ContentPage
             {
                 if (montoInicial < 0 || montoInicial > COSTO_CURSO)
                 {
-                    DisplayAlert("Error", "Monto inicial inválido", "OK");
+                    await DisplayAlertAsync("Error", "Monto inicial inválido", "OK");
                     return;
                 }
 
@@ -35,16 +35,16 @@ public partial class Registro : ContentPage
             }
             else
             {
-                DisplayAlert("Error", "Ingrese un monto inicial válido", "OK");
+                await DisplayAlertAsync("Error", "Ingrese un monto inicial válido", "OK");
             }
         }
         catch (Exception ex)
         {
-            DisplayAlert("Error", ex.Message, "OK");
+            await DisplayAlertAsync("Error", ex.Message, "OK");
         }
     }
 
-    private async void OnVerResumenClicked(object sender, EventArgs e)
+    private async void OnVerResumenClicked(object? sender, EventArgs e)
     {
         if (string.IsNullOrWhiteSpace(txtNombre.Text) ||
             string.IsNullOrWhiteSpace(txtApellido.Text) ||
@@ -54,16 +54,16 @@ public partial class Registro : ContentPage
             string.IsNullOrWhiteSpace(txtMontoInicial.Text) ||
             _pagoMensual == 0)
         {
-            await DisplayAlert("Error", "Por favor complete todos los campos y calcule el pago mensual", "OK");
+            await DisplayAlertAsync("Error", "Por favor complete todos los campos y calcule el pago mensual", "OK");
             return;
         }
 
-        string nombre = txtNombre.Text;
-        string apellido = txtApellido.Text;
-        string edad = txtEdad.Text;
-        string fecha = dpFecha.Date.ToString("dd/MM/yyyy");
-        string pais = pkPais.SelectedItem.ToString();
-        string ciudad = pkCiudad.SelectedItem.ToString();
+        string nombre = txtNombre.Text ?? "";
+        string apellido = txtApellido.Text ?? "";
+        string edad = txtEdad.Text ?? "";
+        string fecha = string.Format("{0:dd/MM/yyyy}", dpFecha.Date);
+        string pais = pkPais.SelectedItem?.ToString() ?? "";
+        string ciudad = pkCiudad.SelectedItem?.ToString() ?? "";
         double montoInicial = double.Parse(txtMontoInicial.Text);
 
         await Navigation.PushAsync(new Resumen(_usuario, nombre, apellido, edad, fecha, pais, ciudad, montoInicial, _pagoMensual));
