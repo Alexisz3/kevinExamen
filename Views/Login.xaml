@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="kevinExamen.Views.Login"
+             Title="Login">
+    <ScrollView>
+        <VerticalStackLayout Padding="30,0" Spacing="25" VerticalOptions="Center">
+
+            <Image Source="dotnet_bot.png"
+                   HeightRequest="200"
+                   HorizontalOptions="Center" />
+
+            <Label Text="SISTEMA ACADÉMICO"
+                   TextColor="Red"
+                   FontSize="20"
+                   HorizontalOptions="Center"
+                   FontAttributes="Bold"/>
+
+            <Grid RowDefinitions="Auto, Auto, Auto" ColumnDefinitions="*, 2*" RowSpacing="15">
+                <Label Grid.Row="0" Grid.Column="0" Text="Usuario:" VerticalOptions="Center" />
+                <Entry Grid.Row="0" Grid.Column="1" x:Name="txtUsuario" Placeholder="Ingrese usuario" />
+
+                <Label Grid.Row="1" Grid.Column="0" Text="Contraseña:" VerticalOptions="Center" />
+                <Entry Grid.Row="1" Grid.Column="1" x:Name="txtPassword" IsPassword="True" Placeholder="Ingrese contraseña" />
+            </Grid>
+
+            <Button Text="Iniciar Sesión"
+                    Clicked="OnLoginClicked"
+                    HorizontalOptions="Center"
+                    WidthRequest="200" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

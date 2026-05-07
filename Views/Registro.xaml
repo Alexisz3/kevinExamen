@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="kevinExamen.Views.Registro"
+             Title="REGISTRO">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+            <!-- Header -->
+            <Label x:Name="lblUsuarioConectado"
+                   Text="Usuario conectado: "
+                   HorizontalOptions="End"
+                   FontSize="14" />
+
+            <Label Text="REGISTRO"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <!-- Primer Grid (5x2) -->
+            <Grid RowDefinitions="Auto, Auto, Auto, Auto, Auto" ColumnDefinitions="*, 2*" RowSpacing="10" ColumnSpacing="10">
+                <Label Grid.Row="0" Grid.Column="0" Text="Fecha:" VerticalOptions="Center" />
+                <DatePicker Grid.Row="0" Grid.Column="1" x:Name="dpFecha" />
+
+                <Label Grid.Row="1" Grid.Column="0" Text="País:" VerticalOptions="Center" />
+                <Picker Grid.Row="1" Grid.Column="1" x:Name="pkPais" Title="Seleccione País">
+                    <Picker.ItemsSource>
+                        <x:Array Type="{x:Type x:String}">
+                            <x:String>Ecuador</x:String>
+                            <x:String>Colombia</x:String>
+                            <x:String>Perú</x:String>
+                        </x:Array>
+                    </Picker.ItemsSource>
+                </Picker>
+
+                <Label Grid.Row="2" Grid.Column="0" Text="Ciudad:" VerticalOptions="Center" />
+                <Picker Grid.Row="2" Grid.Column="1" x:Name="pkCiudad" Title="Seleccione Ciudad">
+                    <Picker.ItemsSource>
+                        <x:Array Type="{x:Type x:String}">
+                            <x:String>Quito</x:String>
+                            <x:String>Guayaquil</x:String>
+                            <x:String>Cuenca</x:String>
+                            <x:String>Loja</x:String>
+                        </x:Array>
+                    </Picker.ItemsSource>
+                </Picker>
+
+                <Label Grid.Row="3" Grid.Column="0" Text="Monto Inicial:" VerticalOptions="Center" />
+                <Entry Grid.Row="3" Grid.Column="1" x:Name="txtMontoInicial" Keyboard="Numeric" Placeholder="Ingrese monto inicial" />
+
+                <Label Grid.Row="4" Grid.Column="0" Text="Pago mensual:" VerticalOptions="Center" />
+                <Entry Grid.Row="4" Grid.Column="1" x:Name="txtPagoMensual" IsReadOnly="True" BackgroundColor="#f0f0f0" />
+            </Grid>
+
+            <!-- Botón para calcular el pago mensual -->
+            <Button Text="Calcular pago mensual"
+                    Clicked="OnCalcularClicked" />
+
+            <!-- Segundo Grid (2x3) -->
+            <Grid RowDefinitions="Auto, Auto" ColumnDefinitions="*, *, *" RowSpacing="5" ColumnSpacing="10">
+                <Label Grid.Row="0" Grid.Column="0" Text="Nombre" HorizontalOptions="Center" />
+                <Label Grid.Row="0" Grid.Column="1" Text="Apellido" HorizontalOptions="Center" />
+                <Label Grid.Row="0" Grid.Column="2" Text="Edad" HorizontalOptions="Center" />
+
+                <Entry Grid.Row="1" Grid.Column="0" x:Name="txtNombre" Placeholder="Nombre" />
+                <Entry Grid.Row="1" Grid.Column="1" x:Name="txtApellido" Placeholder="Apellido" />
+                <Entry Grid.Row="1" Grid.Column="2" x:Name="txtEdad" Keyboard="Numeric" Placeholder="Edad" />
+            </Grid>
+
+            <!-- Botón Ver Resumen -->
+            <Button Text="Ver Resumen"
+                    Clicked="OnVerResumenClicked"
+                    Margin="0, 20, 0, 0" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
